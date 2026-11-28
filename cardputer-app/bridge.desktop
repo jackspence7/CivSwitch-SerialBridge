@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=CivSwitch Bridge
+Comment=Toggle the CivSwitch air-gap bridge on/off
+Exec=/usr/share/APPLaunch/bin/M5CardputerZero-Bridge
+Terminal=false
+Icon=share/images/bridge.png
+Type=Application
+Categories=Utility;

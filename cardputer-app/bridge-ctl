@@ -1,0 +1,26 @@
+#!/bin/sh
+# CivSwitch Bridge control helper — runs as root via sudo NOPASSWD.
+# The GUI app calls this so the whole app doesn't need to run as root.
+#
+# Usage: bridge-ctl {on|off|toggle|status}
+set -e
+
+SVCS="dnsmasq civswitch-linux-bridge.service"
+
+case "$1" in
+  on)
+    systemctl start $SVCS ;;
+  off)
+    systemctl stop $SVCS ;;
+  toggle)
+    if systemctl is-active --quiet civswitch-linux-bridge.service; then
+      systemctl stop $SVCS
+    else
+      systemctl start $SVCS
+    fi ;;
+  status)
+    systemctl is-active $SVCS ;;
+  *)
+    echo "usage: $0 {on|off|toggle|status}" >&2
+    exit 2 ;;
+esac

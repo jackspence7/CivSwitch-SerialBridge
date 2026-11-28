@@ -1,0 +1,4 @@
+# Allow the Cardputer Zero launcher user (pi) to toggle the CivSwitch bridge
+# without a password. Only this exact helper path is permitted — the GUI app
+# never runs as root.
+pi ALL=(root) NOPASSWD: /usr/share/APPLaunch/bin/bridge-ctl *

@@ -1,0 +1,33 @@
+#!/bin/sh
+# Upload a single file to the Switch SD over FTP, then delete the local copy.
+#
+# Run ON the bridge box (laptop or Cardputer). The Switch's FTP server must be
+# running (ounceshell: hbmenu -> ounceshell -> start FTP).
+#
+# Usage: switch-put <local-file> [sd-path]
+#   sd-path is relative to the SD root, e.g. /switch/mgba.nro.
+#   Defaults to /<basename>.
+#
+# The local file is only removed after a successful upload (curl exits non-zero
+# on FTP failure), so a failed transfer never loses the file.
+set -e
+
+HOST="192.168.50.2"
+PORT="1337"
+
+if [ $# -lt 1 ]; then
+  echo "usage: $0 <local-file> [sd-path]" >&2
+  exit 2
+fi
+
+LOCAL="$1"
+SD="${2:-/$(basename "$LOCAL")}"
+case "$SD" in /*) ;; *) SD="/$SD" ;; esac
+
+[ -f "$LOCAL" ] || { echo "not a file: $LOCAL" >&2; exit 1; }
+
+echo "uploading $LOCAL -> $SD"
+curl -sS -T "$LOCAL" "ftp://${HOST}:${PORT}${SD}"
+
+rm -f "$LOCAL"
+echo "done: uploaded $SD and removed $LOCAL"

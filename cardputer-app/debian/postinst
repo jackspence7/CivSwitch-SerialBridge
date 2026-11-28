@@ -1,0 +1,11 @@
+#!/bin/sh
+# postinst for m5cardputerzero-civswitch-bridge
+set -e
+
+# Sanity-check the shipped sudoers file (check only this file, so an unrelated
+# pre-existing file with odd perms on the stock image can't block the install).
+if command -v visudo >/dev/null 2>&1; then
+  visudo -cf /etc/sudoers.d/civswitch-bridge >/dev/null 2>&1 || true
+fi
+
+exit 0

@@ -93,6 +93,30 @@ python3 ../pi-bridge/send_payload.py --ip 192.168.50.2 payload.js
 
 (or use whatever CivSwitch sender you already use — just point it at `192.168.50.2:9026`.)
 
+## Transfer files to the Switch (auto-cleanup)
+
+Managing the Switch's SD card over FTP? Use the box as the FTP client. The
+[`switch-put`](switch-put) helper uploads a file to the Switch then **deletes the
+local copy**, so the bridge's disk never fills up:
+
+```sh
+# On the bridge box (laptop or Cardputer):
+switch-put ~/mgba.nro /switch/mgba.nro
+```
+
+Or do the whole thing in one command from your Mac with
+[`send-to-switch.sh`](send-to-switch.sh) — it scp's the file to the bridge,
+uploads it to the Switch, then removes the intermediate copy:
+
+```sh
+./send-to-switch.sh ./mgba.nro /switch/mgba.nro
+```
+
+The Switch's FTP server (ounceshell) must be running. The local file is only
+deleted after a successful upload (curl exits non-zero on FTP failure), so a
+failed transfer never loses data. Override the bridge with
+`BRIDGE_SSH=pi@10.0.0.36` and the key with `BRIDGE_KEY=~/.ssh/...`.
+
 ## Config
 
 | Setting | Default | Override |
